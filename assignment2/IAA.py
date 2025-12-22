@@ -105,7 +105,7 @@ new_anotation_scheme=["completion","expansion","sync","o"]
 
 kappa_annotators=cohen_kappa_score(all_annotator1, all_annotator2, labels=new_anotation_scheme)
 
-kappa_gold_LLM=cohen_kappa_score(all_annotator1, all_annotator2, labels=new_anotation_scheme)
+
 
 #kappa_a1_vs_llm=cohen_kappa_score(all_annotator1, llm_annotations, labels=acts_of_speech_labels)
 
@@ -114,6 +114,8 @@ kappa_gold_LLM=cohen_kappa_score(all_annotator1, all_annotator2, labels=new_anot
 cm_annotators = confusion_matrix(all_annotator1, all_annotator2,labels=new_anotation_scheme)
 
 #Confusion matrices 
+
+
 
 display = ConfusionMatrixDisplay(confusion_matrix=cm_annotators,display_labels=new_anotation_scheme)
 display.plot()
@@ -146,6 +148,9 @@ cm_gold_vs_llm = confusion_matrix(gold_annotations, llm_annotations, labels=new_
 display = ConfusionMatrixDisplay(confusion_matrix=cm_gold_vs_llm, display_labels=new_anotation_scheme)
 display.plot()
 plt.show()
+
+kappa_gold_LLM=cohen_kappa_score(llm_annotations ,gold_annotations, labels=new_anotation_scheme)
+print('cohens kappa between the LLM and the gold annotations was ', kappa_gold_LLM)
 
 # cm_a2_vs_llm = confusion_matrix(all_annotator2, llm_annotations)
 
